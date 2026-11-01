@@ -1,5 +1,6 @@
 #pragma once
 #include <QtQml/qqmlregistration.h>
+#include <QScopeGuard>
 #include "Task/TaskBase.h"
 
 // 单轴采集：页面持世界角输入，协程生成 Collector 并直接表达编排。
@@ -21,6 +22,9 @@ private:
                    double worldElevation, int accumSec, std::chrono::milliseconds hold,
                    std::optional<QDir> saveRoot, GMBMoveParameters movement) override
     {
+        const auto completion = qScopeGuard([this] {
+            QMetaObject::invokeMethod(this, &FixedTask::refreshRunState, Qt::QueuedConnection);
+        });
         const auto lock = co_await HeldLock{};
         if (!lock)
         {
