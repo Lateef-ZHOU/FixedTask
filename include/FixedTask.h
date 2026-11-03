@@ -1,7 +1,7 @@
 #pragma once
 #include <QtQml/qqmlregistration.h>
 #include <QScopeGuard>
-#include "Task/TaskBase.h"
+#include "TaskBase.h"
 
 // 单轴采集：页面持世界角输入，协程生成 Collector 并直接表达编排。
 class FixedTask final : public TaskBase

@@ -22,8 +22,7 @@ qt_add_qml_module(LidarFixedTask STATIC URI Lidar.FixedTask VERSION 1.0
     IMPORT_PATH ${import_paths}
     SOURCES ${headers} QML_FILES ${views})
 add_library(Lidar::FixedTask ALIAS LidarFixedTask)
-target_include_directories(LidarFixedTask PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include/Task/Fixed")
+target_include_directories(LidarFixedTask PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(LidarFixedTask PUBLIC Lidar::TaskUI)
 target_compile_features(LidarFixedTask PUBLIC cxx_std_20)
 target_compile_definitions(LidarFixedTask PUBLIC QT_NO_KEYWORDS)
