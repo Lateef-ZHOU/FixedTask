@@ -18,7 +18,7 @@ public:
     [[nodiscard]] QString subtitle() const override { return QStringLiteral("定点重复"); }
     [[nodiscard]] int beamCount() const noexcept override { return 1; }
 private:
-    DeviceCoro run(LockRequest, GMBDeviceBase &gmb, Cards cards, QList<double> worldAzimuths,
+    DeviceCoro run(LockRequest, GMBFamily &gmb, Cards cards, QList<double> worldAzimuths,
                    double worldElevation, int accumSec, std::chrono::milliseconds hold,
                    std::optional<GMBMoveParameters::Speeds> speeds, std::optional<QDir> saveRoot) override
     {
