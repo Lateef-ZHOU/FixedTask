@@ -31,7 +31,7 @@ private:
             Q_EMIT logMessage("设备被占用或未连接，任务未启动");
             co_return;
         }
-        const QDateTime sessionTime = beginSession();
+        const auto sessionTime = beginSession();
         const auto moved = co_await moveTo(lock, gmb, targets[0], 0);
         if (moved.empty())
         {
