@@ -21,8 +21,8 @@ public:
     [[nodiscard]] int beamCount() const noexcept override { return 1; }
 private:
     DeviceCoro run(std::shared_ptr<DeviceLock> lock, DeviceCoro::DeviceList, GMBFamily &gimbal, const Cards cards,
-                   std::vector<GMBParameters> targets,
-                   int accumSec, std::optional<std::filesystem::path> saveRoot) override
+                   std::vector<Target> targets,
+                   const RunAwaiter<DAQFamily>::Params prepared, std::optional<std::filesystem::path> saveRoot) override
     {
         if (!lock) co_return;
         const auto completion = qScopeGuard([this] {
@@ -37,7 +37,7 @@ private:
         }
         for (;;)
         {
-            const auto framed = co_await acquireAt(lock, gimbal, cards, moved, 0, accumSec, saveRoot, sessionTime, false);
+            const auto framed = co_await acquireAt(lock, gimbal, cards, moved, 0, prepared, saveRoot, sessionTime, false);
             if (framed.empty())
             {
                 Q_EMIT logMessage("采集卡 失败 / 设备断开 / 任务停止");
