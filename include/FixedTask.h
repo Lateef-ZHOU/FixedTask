@@ -27,7 +27,7 @@ private:
             QMetaObject::invokeMethod(this, &FixedTask::refreshRunState, Qt::QueuedConnection);
         });
         const auto sessionTime = beginSession();
-        const auto moved = co_await moveTo(lock, gmb, targets[0], 0);
+        const auto moved = co_await moveTo(lock, targets[0], 0);
         if (moved.empty())
         {
             Q_EMIT logMessage("转台 失败 / 设备断开 / 任务停止");
