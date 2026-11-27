@@ -20,10 +20,11 @@ public:
     [[nodiscard]] QString subtitle() const override { return QStringLiteral("定点重复"); }
     [[nodiscard]] int beamCount() const noexcept override { return 1; }
 private:
-    DeviceCoro run(std::shared_ptr<DeviceLock>, DeviceCoro::DeviceList, std::vector<GMBParameters> targets,
+    DeviceCoro run(std::shared_ptr<DeviceLock> lock, DeviceCoro::DeviceList, std::vector<GMBParameters> targets,
                    int accumSec, std::optional<std::filesystem::path> saveRoot) override
     {
-        const auto [lock, devices] = co_await DeviceCoro::Current{};
+        if (!lock) co_return;
+        const auto &devices = co_await DeviceCoro::Devices{};
         const auto completion = qScopeGuard([this] {
             QMetaObject::invokeMethod(this, &FixedTask::refreshRunState, Qt::QueuedConnection);
         });
