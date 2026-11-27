@@ -20,9 +20,10 @@ public:
     [[nodiscard]] QString subtitle() const override { return QStringLiteral("定点重复"); }
     [[nodiscard]] int beamCount() const noexcept override { return 1; }
 private:
-    DeviceCoro run(std::shared_ptr<DeviceLock> lock, std::vector<std::reference_wrapper<DeviceBase>>, GMBFamily &gmb, Cards cards, std::vector<GMBParameters> targets,
+    DeviceCoro run(std::shared_ptr<DeviceLock>, DeviceCoro::DeviceList, std::vector<GMBParameters> targets,
                    int accumSec, std::optional<std::filesystem::path> saveRoot) override
     {
+        const auto [lock, devices] = co_await DeviceCoro::Current{};
         const auto completion = qScopeGuard([this] {
             QMetaObject::invokeMethod(this, &FixedTask::refreshRunState, Qt::QueuedConnection);
         });
@@ -35,7 +36,7 @@ private:
         }
         for (;;)
         {
-            const auto framed = co_await acquireAt(lock, gmb, cards, moved, 0, accumSec, saveRoot, sessionTime, false);
+            const auto framed = co_await acquireAt(lock, devices, moved, 0, accumSec, saveRoot, sessionTime, false);
             if (framed.empty())
             {
                 Q_EMIT logMessage("采集卡 失败 / 设备断开 / 任务停止");
